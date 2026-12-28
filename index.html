@@ -90,7 +90,7 @@
         </div>
         <div>
           <h1 class="text-lg md:text-xl font-bold tracking-tight text-slate-900 leading-tight">內壢高中校徽九宮格拼圖</h1>
-          <p class="text-xs text-slate-500 font-medium">動動腦筋 · 經典滑動拼圖挑戰</p>
+          <p class="text-xs text-slate-500 font-medium">闖關挑戰 · 拼出校徽解鎖今日課程網頁</p>
         </div>
       </div>
       
@@ -116,6 +116,17 @@
 
   <!-- 主要內容區 -->
   <main class="max-w-4xl w-full mx-auto p-4 flex-1 flex flex-col items-center justify-center">
+
+    <!-- 闖關任務提示橫幅 -->
+    <div id="mission-banner" class="w-full max-w-md mb-4 bg-gradient-to-r from-blue-800 to-blue-700 text-white px-4 py-2.5 rounded-2xl shadow-sm flex items-center justify-between gap-3">
+      <div class="flex items-center space-x-2.5 text-xs md:text-sm font-semibold">
+        <i id="mission-icon" class="fa-solid fa-lock text-amber-300"></i>
+        <span id="mission-text">闖關目標：完成拼圖即可解鎖今日課程網頁連結！</span>
+      </div>
+      <a id="mission-link-btn" href="#" target="_blank" rel="noopener noreferrer" class="hidden shrink-0 px-3 py-1 bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-bold rounded-lg transition">
+        前往課程
+      </a>
+    </div>
 
     <section class="w-full max-w-md mb-4 bg-white p-4 rounded-2xl shadow-sm border border-slate-200" aria-labelledby="player-label">
       <label id="player-label" for="player-name" class="block text-sm font-bold text-slate-700 mb-2">玩家暱稱</label>
@@ -162,26 +173,42 @@
       </div>
 
       <!-- 成功時覆蓋層 -->
-      <div id="win-overlay" class="absolute inset-0 bg-slate-900/85 backdrop-blur-md rounded-2xl flex flex-col items-center justify-center p-6 text-center z-10 hidden">
-        <div class="w-16 h-16 bg-amber-400 text-amber-950 rounded-full flex items-center justify-center text-3xl mb-3 shadow-lg animate-bounce">
+      <div id="win-overlay" class="absolute inset-0 bg-slate-900/90 backdrop-blur-md rounded-2xl flex flex-col items-center justify-center p-5 text-center z-10 hidden">
+        <div class="w-12 h-12 bg-amber-400 text-amber-950 rounded-full flex items-center justify-center text-2xl mb-2 shadow-lg animate-bounce">
           <i class="fa-solid fa-trophy"></i>
         </div>
-        <h2 class="text-2xl font-black text-white mb-1 tracking-tight">恭喜過關！太厲害了！</h2>
-        <p class="text-slate-300 text-sm mb-4">順利拼出完整的「內壢高中校徽」</p>
+        <h2 class="text-xl font-black text-white mb-0.5 tracking-tight">闖關成功！太厲害了！</h2>
+        <p class="text-slate-300 text-xs mb-3">已順利拼出完整的「內壢高中校徽」</p>
         
-        <div class="bg-white/10 border border-white/20 rounded-xl p-3 w-full max-w-xs mb-5 flex justify-around text-white">
+        <div class="bg-white/10 border border-white/20 rounded-xl p-2.5 w-full max-w-xs mb-3 flex justify-around text-white">
           <div>
-            <div class="text-xs text-slate-400">總步數</div>
-            <div id="final-steps" class="text-xl font-black text-amber-400">0</div>
+            <div class="text-[11px] text-slate-400">總步數</div>
+            <div id="final-steps" class="text-lg font-black text-amber-400">0</div>
           </div>
           <div class="border-r border-white/20"></div>
           <div>
-            <div class="text-xs text-slate-400">花費時間</div>
-            <div id="final-time" class="text-xl font-black text-amber-400">00:00</div>
+            <div class="text-[11px] text-slate-400">花費時間</div>
+            <div id="final-time" class="text-lg font-black text-amber-400">00:00</div>
           </div>
         </div>
 
-        <button id="play-again-btn" class="btn-3d px-6 py-2.5 bg-gradient-to-r from-blue-700 to-red-600 text-white font-bold rounded-xl shadow-lg hover:from-blue-600 hover:to-red-500 flex items-center space-x-2">
+        <!-- 通關解鎖：今日課程網頁 -->
+        <div class="w-full max-w-xs bg-amber-400/15 border border-amber-300/50 rounded-xl p-3 mb-3">
+          <div class="text-xs font-bold text-amber-300 mb-2 flex items-center justify-center space-x-1.5">
+            <i class="fa-solid fa-unlock-keyhole"></i>
+            <span>已解鎖今日課程網頁</span>
+          </div>
+          <a id="reward-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-3d w-full py-2.5 px-3 bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm font-black rounded-xl shadow-md flex items-center justify-center space-x-2 mb-2">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            <span>前往今日課程網頁</span>
+          </a>
+          <button id="copy-reward-btn" type="button" class="w-full py-1.5 px-3 bg-white/10 hover:bg-white/20 border border-white/20 text-slate-200 text-xs font-semibold rounded-lg flex items-center justify-center space-x-1.5 transition">
+            <i class="fa-regular fa-copy"></i>
+            <span id="copy-reward-text">複製課程連結</span>
+          </button>
+        </div>
+
+        <button id="play-again-btn" class="btn-3d px-5 py-2 bg-gradient-to-r from-blue-700 to-red-600 text-white text-sm font-bold rounded-xl shadow-lg hover:from-blue-600 hover:to-red-500 flex items-center space-x-2">
           <i class="fa-solid fa-rotate-right"></i>
           <span>再來一局</span>
         </button>
@@ -349,6 +376,7 @@
     // 本機排行榜儲存鍵（獨立於其他學校版本）
     const RECORDS_KEY = 'neili-puzzle-records-v1';
     const NAME_KEY = 'neili-puzzle-player-v1';
+    const REWARD_URL = 'https://slides-20261125.sam-apps.workers.dev/';
 
     // DOM 元素引用
     const puzzleContainer = document.getElementById('puzzle-container');
@@ -357,6 +385,13 @@
     const winOverlay = document.getElementById('win-overlay');
     const finalStepsEl = document.getElementById('final-steps');
     const finalTimeEl = document.getElementById('final-time');
+    const rewardLinkEl = document.getElementById('reward-link');
+    const copyRewardBtn = document.getElementById('copy-reward-btn');
+    const copyRewardText = document.getElementById('copy-reward-text');
+    const missionBanner = document.getElementById('mission-banner');
+    const missionIcon = document.getElementById('mission-icon');
+    const missionText = document.getElementById('mission-text');
+    const missionLinkBtn = document.getElementById('mission-link-btn');
     const shuffleBtn = document.getElementById('shuffle-btn');
     const resetBtn = document.getElementById('reset-btn');
     const playAgainBtn = document.getElementById('play-again-btn');
@@ -631,6 +666,15 @@
       moveTile(tileVal, true);
     }
 
+    function unlockReward() {
+      rewardLinkEl.href = REWARD_URL;
+      missionLinkBtn.href = REWARD_URL;
+      missionLinkBtn.classList.remove('hidden');
+      missionBanner.className = 'w-full max-w-md mb-4 bg-gradient-to-r from-emerald-700 to-teal-600 text-white px-4 py-2.5 rounded-2xl shadow-sm flex items-center justify-between gap-3';
+      missionIcon.className = 'fa-solid fa-unlock-keyhole text-amber-300';
+      missionText.textContent = '已闖關成功！今日課程網頁連結已解鎖';
+    }
+
     // 檢查是否成功通關
     function checkWinCondition() {
       for (let i = 0; i < TOTAL_TILES; i++) {
@@ -642,6 +686,7 @@
       roundReady = false;
       playerNameInput.disabled = false;
       saveResult();
+      unlockReward();
       sound.playWin();
 
       setTimeout(() => {
@@ -719,6 +764,18 @@
     shuffleBtn.addEventListener('click', shuffleBoard);
     playAgainBtn.addEventListener('click', shuffleBoard);
     resetBtn.addEventListener('click', resetToSolved);
+
+    copyRewardBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(REWARD_URL);
+        copyRewardText.textContent = '已複製連結！';
+      } catch (error) {
+        copyRewardText.textContent = REWARD_URL;
+      }
+      setTimeout(() => {
+        copyRewardText.textContent = '複製課程連結';
+      }, 2000);
+    });
 
     toggleNumbersBtn.addEventListener('click', () => {
       showNumbers = !showNumbers;
